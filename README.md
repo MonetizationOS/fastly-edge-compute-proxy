@@ -29,6 +29,7 @@ These values are stored in Fastly Config Store (`config`) and Secret Store (`sec
 | `INJECT_SCRIPT_URL` | URL of the MonetizationOS web components script to inject when component transforms run. |
 | `MONETIZATION_OS_HOST` | MonetizationOS API host. Defaults to `https://api.monetizationos.com`. |
 | `MONETIZATION_OS_ENDPOINTS_PREFIX` | Path prefix for proxied custom endpoints. Defaults to `/mos-endpoints/`. |
+| `MONETIZATION_OS_NAMESPACES_PREFIX` | Path prefix for the endpoints an app installed, as `<prefix><appId>/endpoints/<path>`. Defaults to `/mos-namespaces/`. |
 
 Origin requests carry the viewer's host and protocol as `X-Forwarded-Host` and `X-Forwarded-Proto`, so the origin can build URLs on the public domain.
 

@@ -31,6 +31,7 @@ service_id = ""
         INJECT_SCRIPT_URL = "https://assets.monetizationos.com/web-components-latest.js"
         MONETIZATION_OS_ENDPOINTS_PREFIX = "/mos-endpoints/"
         MONETIZATION_OS_HOST = "https://api.monetizationos.com"
+        MONETIZATION_OS_NAMESPACES_PREFIX = "/mos-namespaces/"
         NEXT_GEN_WAF_CORP = "MonetizationOS"
         NEXT_GEN_WAF_WORKSPACE = ""
         ORIGIN_URL = "https://news.wingorigin.dev"
@@ -85,6 +86,10 @@ service_id = ""
         [setup.config_stores.config.items.MONETIZATION_OS_HOST]
           description = "The MonetizationOS API host."
           value = "https://api.monetizationos.com"
+
+        [setup.config_stores.config.items.MONETIZATION_OS_NAMESPACES_PREFIX]
+          description = "The path prefix for app endpoints, as <prefix><appId>/endpoints/<path>."
+          value = "/mos-namespaces/"
 
         [setup.config_stores.config.items.NEXT_GEN_WAF_CORP]
           description = "The Fastly Next-Gen WAF corp/account name used for Compute inspection."

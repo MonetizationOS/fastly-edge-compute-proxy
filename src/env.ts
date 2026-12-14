@@ -13,6 +13,7 @@ export type Env = {
     INJECT_SCRIPT_URL: string
     MONETIZATION_OS_HOST: string
     MONETIZATION_OS_ENDPOINTS_PREFIX: string
+    MONETIZATION_OS_NAMESPACES_PREFIX: string
     MONETIZATION_OS_SECRET_KEY: string
     SURFACE_DECISIONS_IGNORE_PATHS?: string
     SURFACE_DECISIONS_COOKIES?: string
@@ -46,6 +47,7 @@ export async function loadEnv(): Promise<Env> {
         INJECT_SCRIPT_URL: config.get('INJECT_SCRIPT_URL') || '',
         MONETIZATION_OS_HOST: config.get('MONETIZATION_OS_HOST') || 'https://api.monetizationos.com',
         MONETIZATION_OS_ENDPOINTS_PREFIX: config.get('MONETIZATION_OS_ENDPOINTS_PREFIX') || '/mos-endpoints/',
+        MONETIZATION_OS_NAMESPACES_PREFIX: config.get('MONETIZATION_OS_NAMESPACES_PREFIX') || '/mos-namespaces/',
         MONETIZATION_OS_SECRET_KEY: secretKey,
         SURFACE_DECISIONS_IGNORE_PATHS: config.get('SURFACE_DECISIONS_IGNORE_PATHS') || '',
         SURFACE_DECISIONS_COOKIES: config.get('SURFACE_DECISIONS_COOKIES') || '',

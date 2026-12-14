@@ -30,6 +30,7 @@ export async function handleRequest(event: FetchEvent): Promise<Response> {
             mosHost: env.MONETIZATION_OS_HOST || 'https://api.monetizationos.com',
             mosSecretKey: env.MONETIZATION_OS_SECRET_KEY ?? '',
             mosEndpointsPrefix: env.MONETIZATION_OS_ENDPOINTS_PREFIX || '/mos-endpoints/',
+            mosNamespacesPrefix: env.MONETIZATION_OS_NAMESPACES_PREFIX || '/mos-namespaces/',
             anonymousSessionCookieName: env.ANONYMOUS_SESSION_COOKIE_NAME,
             authenticatedUserJwtCookieName: env.AUTHENTICATED_USER_JWT_COOKIE_NAME,
             injectScriptUrl: env.INJECT_SCRIPT_URL || undefined,
