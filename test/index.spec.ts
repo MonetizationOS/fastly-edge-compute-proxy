@@ -13,6 +13,7 @@ vi.mock('../src/env', () => ({
         INJECT_SCRIPT_URL: 'https://example.com/web-components-latest.js',
         MONETIZATION_OS_HOST: 'https://api.monetizationos.com',
         MONETIZATION_OS_ENDPOINTS_PREFIX: '/mos-endpoints/',
+        MONETIZATION_OS_NAMESPACES_PREFIX: '/mos-namespaces/',
         MONETIZATION_OS_SECRET_KEY: 'sk_test_123_key.payload',
         SURFACE_DECISIONS_IGNORE_PATHS: '',
         SURFACE_DECISIONS_COOKIES: '',
@@ -81,6 +82,19 @@ describe('MonetizationOS Proxy', () => {
         const res = await handleRequest({ request: req } as FetchEvent)
         expect(res.status).toBe(200)
         expect(await res.text()).toBe('response')
+    })
+
+    it('proxies app endpoint requests under MONETIZATION_OS_NAMESPACES_PREFIX to the app namespace', async () => {
+        vi.mocked(loadEnv).mockResolvedValueOnce({ ...testEnv, MONETIZATION_OS_NAMESPACES_PREFIX: '/apps/' })
+        const fetchMock = mockFetch()
+
+        const req = new Request('https://test.example/apps/my-app/endpoints/custom-endpoint')
+        const res = await handleRequest({ request: req } as FetchEvent)
+        expect(await res.text()).toBe('response')
+
+        const [request, options] = fetchMock.mock.calls[0]!
+        expect(new URL((request as Request).url).pathname).toBe('/api/v1/envs/test_123/namespaces/my-app/endpoints/custom-endpoint')
+        expect(options).toEqual({ backend: 'monetization_api', fastly: { decompressGzip: true } })
     })
 
     it('sends the public key and Fastly client metadata to custom endpoints', async () => {
