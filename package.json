@@ -1,6 +1,7 @@
 {
     "type": "module",
     "private": true,
+    "license": "MIT",
     "packageManager": "pnpm@11.5.0",
     "dependencies": {
         "@fastly/js-compute": "^4.3.0",
